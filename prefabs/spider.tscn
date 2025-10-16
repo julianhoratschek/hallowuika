@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c4j54ivt0unhu"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_two24"]
+[ext_resource type="Texture2D" uid="uid://cgi4indudo3qb" path="res://assets/sprites/spider.png" id="1_umqxr"]
+[ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_x4bdn"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_two24"]
+radius = 9.0
+height = 36.0
+
+[node name="Spider" type="RigidBody2D"]
+physics_material_override = ExtResource("1_two24")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("2_x4bdn")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+texture = ExtResource("1_umqxr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_two24")

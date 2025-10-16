@@ -1,0 +1,27 @@
+[gd_scene load_steps=5 format=3 uid="uid://4lysxywclcy3"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_gysuc"]
+[ext_resource type="Texture2D" uid="uid://dakx8nrny2u0h" path="res://assets/sprites/bat.png" id="1_tqqgl"]
+[ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_at8pt"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gysuc"]
+height = 46.0
+
+[node name="Bat" type="RigidBody2D"]
+physics_material_override = ExtResource("1_gysuc")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("2_at8pt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_tqqgl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_gysuc")
+
+[node name="CollisionPolygonLeftWing" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(10, -7, 14, -5, 35, -20, 54, -21, 66, -13, 52, -3, 34, 7, 10, 14)
+
+[node name="CollisionPolygonRightWing" type="CollisionPolygon2D" parent="."]
+scale = Vector2(-1, 1)
+polygon = PackedVector2Array(10, -7, 14, -5, 35, -20, 54, -21, 66, -13, 52, -3, 34, 7, 10, 14)

@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://cav8tythib08l"]
+
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_5q8y6"]
+[ext_resource type="Texture2D" uid="uid://c4aixudcslv0y" path="res://assets/sprites/eye.png" id="1_25bae"]
+[ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_p6hr3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_5q8y6"]
+radius = 16.03122
+
+[node name="Eye" type="RigidBody2D"]
+physics_material_override = ExtResource("1_5q8y6")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("2_p6hr3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_25bae")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_5q8y6")
