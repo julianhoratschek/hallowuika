@@ -1,10 +1,13 @@
-[gd_scene load_steps=11 format=4 uid="uid://c1cq2bbcrbagm"]
+[gd_scene load_steps=16 format=4 uid="uid://c1cq2bbcrbagm"]
 
 [ext_resource type="Script" uid="uid://baqsv5geev42s" path="res://scenes/game_scene.gd" id="1_y3j0m"]
 [ext_resource type="Texture2D" uid="uid://bxuf23fxcu8ox" path="res://assets/sprites/straw_tileA.png" id="1_ycayy"]
 [ext_resource type="Texture2D" uid="uid://bqd1reoqqjs4f" path="res://assets/sprites/straw_bottom_edge.png" id="2_y3j0m"]
 [ext_resource type="Texture2D" uid="uid://ecie4j4m37t6" path="res://assets/sprites/straw_bottom.png" id="3_rurhu"]
 [ext_resource type="Texture2D" uid="uid://cvug32udhpumx" path="res://assets/sprites/straw_side.png" id="4_bw6k5"]
+[ext_resource type="Texture2D" uid="uid://b8u65lmuy4fqa" path="res://assets/sprites/straw_top_edge.png" id="6_rurhu"]
+[ext_resource type="PackedScene" uid="uid://civhj1qvaisc2" path="res://prefabs/hat.tscn" id="7_kk2rg"]
+[ext_resource type="FontFile" uid="uid://855o0drgb2xe" path="res://assets/fonts/Phantom Fingers.ttf" id="8_b5spy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bw6k5"]
 texture = ExtResource("1_ycayy")
@@ -29,6 +32,12 @@ texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_utbpp"]
+texture = ExtResource("6_rurhu")
+texture_region_size = Vector2i(64, 64)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+
 [sub_resource type="TileSet" id="TileSet_lxttp"]
 tile_size = Vector2i(64, 64)
 physics_layer_0/collision_layer = 1
@@ -36,13 +45,40 @@ sources/0 = SubResource("TileSetAtlasSource_bw6k5")
 sources/1 = SubResource("TileSetAtlasSource_kk2rg")
 sources/2 = SubResource("TileSetAtlasSource_b5spy")
 sources/3 = SubResource("TileSetAtlasSource_y3j0m")
+sources/4 = SubResource("TileSetAtlasSource_utbpp")
+
+[sub_resource type="LabelSettings" id="LabelSettings_utbpp"]
+font = ExtResource("8_b5spy")
+font_size = 25
+outline_size = 3
 
 [node name="GameScene" type="Node2D"]
 script = ExtResource("1_y3j0m")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="."]
-tile_map_data = PackedByteArray("AAAFAAMAAAAAAAAAAAAFAAIAAAAAAAAAAAAGAAMAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAGAAIAAAAAAAAAAAAHAAIAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAJAAMAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAIAAAAAAAAAAAAJAAIAAAAAAAAAAAALAAIAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAAMAAUAAAAAAAAAAAALAAUAAAAAAAAAAAALAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAMAAAAAAAAAAAAMAAYAAAAAAAAAAAALAAYAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAUAAAAAAAAAAAAJAAQAAAAAAAAAAAAJAAUAAAAAAAAAAAAKAAcAAAAAAAAAAAALAAcAAAAAAAAAAAAMAAcAAAAAAAAAAAAJAAcAAAAAAAAAAAAIAAcAAAAAAAAAAAAJAAYAAAAAAAAAAAAIAAUAAAAAAAAAAAAIAAQAAAAAAAAAAAAIAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAUAAAAAAAAAAAAGAAQAAAAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAUAAAAAAAAAAAAFAAQAAAAAAAAAAAAFAAgAAAAAAAAAAAAGAAgAAAAAAAAAAAAHAAgAAAAAAAAAAAAIAAgAAAAAAAAAAAAJAAgAAAAAAAAAAAAKAAgAAAAAAAAAAAALAAgAAAAAAAAAAAAMAAgAAAAAAAAAAAAFAAkAAgAAAAAAAAAGAAkAAgAAAAAAAAAHAAkAAgAAAAAAAAAIAAkAAgAAAAAAAAAJAAkAAgAAAAAAAAAKAAkAAgAAAAAAAAALAAkAAgAAAAAAAAAMAAkAAgAAAAAAAAANAAkAAQAAAAAAAAAEAAkAAQAAAAAAABAEAAgAAwAAAAAAABAEAAcAAwAAAAAAABAEAAYAAwAAAAAAABAEAAUAAwAAAAAAABAEAAQAAwAAAAAAABAEAAMAAwAAAAAAABAEAAIAAwAAAAAAABANAAgAAwAAAAAAAAANAAcAAwAAAAAAAAANAAYAAwAAAAAAAAANAAUAAwAAAAAAAAANAAQAAwAAAAAAAAANAAMAAwAAAAAAAAANAAIAAwAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAEAAUAAwAAAAAAABAEAAYAAwAAAAAAABAEAAcAAwAAAAAAABAEAAgAAwAAAAAAABAEAAkAAQAAAAAAABAFAAUAAAAAAAAAAAAFAAYAAAAAAAAAAAAFAAcAAAAAAAAAAAAFAAgAAAAAAAAAAAAFAAkAAgAAAAAAAAAGAAUAAAAAAAAAAAAGAAYAAAAAAAAAAAAGAAcAAAAAAAAAAAAGAAgAAAAAAAAAAAAGAAkAAgAAAAAAAAAHAAUAAAAAAAAAAAAHAAYAAAAAAAAAAAAHAAcAAAAAAAAAAAAHAAgAAAAAAAAAAAAHAAkAAgAAAAAAAAAIAAUAAAAAAAAAAAAIAAYAAAAAAAAAAAAIAAcAAAAAAAAAAAAIAAgAAAAAAAAAAAAIAAkAAgAAAAAAAAAJAAUAAAAAAAAAAAAJAAYAAAAAAAAAAAAJAAcAAAAAAAAAAAAJAAgAAAAAAAAAAAAJAAkAAgAAAAAAAAAKAAUAAAAAAAAAAAAKAAYAAAAAAAAAAAAKAAcAAAAAAAAAAAAKAAgAAAAAAAAAAAAKAAkAAgAAAAAAAAALAAUAAwAAAAAAAAALAAYAAwAAAAAAAAALAAcAAwAAAAAAAAALAAgAAwAAAAAAAAALAAkAAQAAAAAAAAAEAAQAAwAAAAAAABAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAQAAwAAAAAAAAA=")
 tile_set = SubResource("TileSet_lxttp")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="TileMapLayer"]
 color = Color(0.68718505, 0.68718505, 0.68718505, 1)
+
+[node name="Hat" parent="." instance=ExtResource("7_kk2rg")]
+z_index = 5
+position = Vector2(512, 155)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Score: 0"
+label_settings = SubResource("LabelSettings_utbpp")
