@@ -1,6 +1,5 @@
 class_name Types
 
-
 enum Suika {
 	Eye = 0,
 	Spider = 1,

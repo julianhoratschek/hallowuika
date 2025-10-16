@@ -1,33 +1,30 @@
-extends Node2D
+class_name GameScene extends Node2D
+
+
+var player_points := 0:
+	set(value):
+		player_points = value
+		%ScoreLabel.text = "Score: %d" % value
 
 
 func _ready():
 	var used_rect: Rect2 = $TileMapLayer.get_used_rect()
 	$Hat.left_bound = used_rect.position.x * 64 + 64
 	$Hat.right_bound = (used_rect.position.x + used_rect.size.x) * 64 - 64
-	print(used_rect)
-
-
-func _input(event: InputEvent):
-	pass
-	# if event is InputEventMouseButton:
-	# 	if event.button_index == MOUSE_BUTTON_LEFT \
-	# 			and event.is_pressed():
-	# 				var s: Node2D = Suika[Types.Suika.Eye].instantiate()
-	# 				add_child(s)
-	# 				s.position = event.position
 
 
 func _physics_process(_delta: float):
 	for collider: Array in SuikaObject.Colliders:
-		var suika_type: Types.Suika = collider[0].type + 1
-		var pos = collider[0].position
+		var suika_tp: Types.Suika = collider[0].suika_type + 1
+		var pos: Vector2 = collider[0].position
+
+		player_points += 2 * collider[0].points
 
 		remove_child(collider[0])
 		remove_child(collider[1])
 
-		var s = Globals.Prefabs[suika_type].instantiate()
-		s.type = suika_type
+		var s = Globals.Prefabs[suika_tp].instantiate()
+		s.suika_type = suika_tp
 		add_child(s)
 		s.position = pos
 
@@ -36,4 +33,7 @@ func _physics_process(_delta: float):
 
 	SuikaObject.Colliders.clear()
 
-			
+
+func _on_lost_area_body_entered(body: Node2D) -> void:
+	if body is SuikaObject:
+		get_tree().quit()

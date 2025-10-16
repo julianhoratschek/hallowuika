@@ -1,4 +1,4 @@
-extends Node2D
+class_name Hat extends Node2D
 
 
 const PrefabChoices = [Types.Suika.Eye, Types.Suika.Spider]
@@ -17,9 +17,12 @@ func _process(_delta: float):
 
 func _input(event: InputEvent):
 	if (event is InputEventMouseButton
-			and event.button_index == MOUSE_BUTTON_LEFT
-			and event.is_pressed()):
+		and event.button_index == MOUSE_BUTTON_LEFT
+		and event.is_pressed()):
 
-		var s: Node2D = Globals.Prefabs[PrefabChoices.pick_random()].instantiate()
+		var suika_type: Types.Suika = PrefabChoices.pick_random()
+		var s: SuikaObject = Globals.Prefabs[suika_type].instantiate()
+
+		s.suika_type = suika_type
 		add_sibling(s)
 		s.position = position
