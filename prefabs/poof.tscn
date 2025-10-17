@@ -1,0 +1,78 @@
+[gd_scene load_steps=12 format=3 uid="uid://bspcbw651elqo"]
+
+[ext_resource type="Script" uid="uid://cmsq3ppq8gcwb" path="res://prefabs/poof.gd" id="1_3ftei"]
+[ext_resource type="Texture2D" uid="uid://g6y417li8v7i" path="res://assets/sprites/poof.png" id="1_iyidd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pfl05"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(0, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5dwkk"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(148, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7kcwl"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(296, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_c82kk"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(444, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epnb3"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(592, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dd4il"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(740, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cxno7"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(888, 0, 148, 148)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orxcb"]
+atlas = ExtResource("1_iyidd")
+region = Rect2(1036, 0, 148, 148)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ee0rt"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pfl05")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5dwkk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7kcwl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_c82kk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epnb3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dd4il")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cxno7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orxcb")
+}],
+"loop": false,
+"name": &"default",
+"speed": 12.0
+}]
+
+[node name="Poof" type="Node2D"]
+script = ExtResource("1_3ftei")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-9, 0)
+sprite_frames = SubResource("SpriteFrames_ee0rt")
+autoplay = "default"
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

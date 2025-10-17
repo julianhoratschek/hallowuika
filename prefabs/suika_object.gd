@@ -12,7 +12,6 @@ var points: int = Globals.Points[Types.Suika.Eye]
 
 var __collided := false
 
-
 func _ready():
 	body_entered.connect(_on_body_entered)
 

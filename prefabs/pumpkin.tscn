@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dwml8tlif2b68"]
 
 [ext_resource type="Texture2D" uid="uid://2bwuh13l208n" path="res://assets/sprites/pumpkin.png" id="1_5qain"]
-[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_jxve4"]
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://res/standard_material.tres" id="1_jxve4"]
 [ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_pl4n7"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxve4"]

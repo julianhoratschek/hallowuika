@@ -26,11 +26,5 @@ func _input(event: InputEvent):
 
 		spawn_requested.emit(next_pull, position)
 
-		# var s: SuikaObject = Globals.Prefabs[next_pull].instantiate()
-		#
-		# s.suika_type = next_pull
-		# add_sibling(s)
-		# s.position = position
-
 		next_pull = PrefabChoices.pick_random()
 		next_pull_available.emit(next_pull)

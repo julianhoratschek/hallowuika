@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://b025xsrb24mmo"]
 
 [ext_resource type="Texture2D" uid="uid://crqbej0ruchkf" path="res://assets/sprites/skull.png" id="1_42kwb"]
-[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_pr1gw"]
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://res/standard_material.tres" id="1_pr1gw"]
 [ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_l7bai"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pr1gw"]

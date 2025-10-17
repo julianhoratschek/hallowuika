@@ -1,5 +1,7 @@
 extends Node
 
+var PoofPrefab = preload("res://prefabs/poof.tscn")
+
 var Prefabs = {
 	Types.Suika.Eye: preload("res://prefabs/eye.tscn"),
 	Types.Suika.Spider: preload("res://prefabs/spider.tscn"),

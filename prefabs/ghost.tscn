@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://cn2nnl26pk0y0"]
 
 [ext_resource type="Texture2D" uid="uid://ckf8pl61fj672" path="res://assets/sprites/ghost.png" id="1_ptb80"]
-[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_vjoux"]
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://res/standard_material.tres" id="1_vjoux"]
 [ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_sl4ig"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vjoux"]

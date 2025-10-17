@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://c4j54ivt0unhu"]
 
-[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://materials/standard_material.tres" id="1_two24"]
+[ext_resource type="PhysicsMaterial" uid="uid://beck6o1juucql" path="res://res/standard_material.tres" id="1_two24"]
 [ext_resource type="Texture2D" uid="uid://cgi4indudo3qb" path="res://assets/sprites/spider.png" id="1_umqxr"]
 [ext_resource type="Script" uid="uid://bokbdkf1waitn" path="res://prefabs/suika_object.gd" id="2_x4bdn"]
 

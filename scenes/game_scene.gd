@@ -18,15 +18,7 @@ func _ready():
 
 func _physics_process(_delta: float):
 	for collider: Array in SuikaObject.Colliders:
-		player_points += 2 * collider[0].points
-
-		remove_child(collider[0])
-		remove_child(collider[1])
-
-		spawn_suika(collider[0].suika_type + 1, collider[0].position)
-
-		collider[0].queue_free()
-		collider[1].queue_free()
+		combine_suika(collider[0], collider[1])
 
 	SuikaObject.Colliders.clear()
 
@@ -40,8 +32,25 @@ func _on_next_pull_available(suika_type: Types.Suika):
 	%NextRect.texture = Globals.Sprites[suika_type]
 
 
-func spawn_suika(suika_type: Types.Suika, pos: Vector2):
+func spawn_suika(suika_type: Types.Suika, pos: Vector2) -> SuikaObject:
 	var s = Globals.Prefabs[suika_type].instantiate()
 	s.suika_type = suika_type
 	add_child(s)
 	s.position = pos
+
+	return s
+
+
+func combine_suika(suika_a: SuikaObject, suika_b: SuikaObject):
+	player_points += 2 * suika_a.points
+
+	remove_child(suika_a)
+	remove_child(suika_b)
+
+	var s = spawn_suika(suika_a.suika_type + 1, suika_a.position)
+
+	var poof = Globals.PoofPrefab.instantiate()
+	s.add_child(poof)
+
+	suika_a.queue_free()
+	suika_b.queue_free()

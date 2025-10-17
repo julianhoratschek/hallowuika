@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://cvug32udhpumx" path="res://assets/sprites/straw_side.png" id="4_bw6k5"]
 [ext_resource type="Texture2D" uid="uid://b8u65lmuy4fqa" path="res://assets/sprites/straw_top_edge.png" id="6_rurhu"]
 [ext_resource type="PackedScene" uid="uid://civhj1qvaisc2" path="res://prefabs/hat.tscn" id="7_kk2rg"]
-[ext_resource type="LabelSettings" uid="uid://b13devfysevv4" path="res://materials/label_settings.tres" id="8_b5spy"]
+[ext_resource type="LabelSettings" uid="uid://b13devfysevv4" path="res://res/label_settings.tres" id="8_b5spy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bw6k5"]
 texture = ExtResource("1_ycayy")
