@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" load_steps=2 format=3 uid="uid://b13devfysevv4"]
+
+[ext_resource type="FontFile" uid="uid://855o0drgb2xe" path="res://assets/fonts/Phantom Fingers.ttf" id="1_tpqqu"]
+
+[resource]
+font = ExtResource("1_tpqqu")
+font_size = 32
+outline_size = 1

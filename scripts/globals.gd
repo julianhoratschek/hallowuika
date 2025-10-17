@@ -9,6 +9,14 @@ var Prefabs = {
 	Types.Suika.Pumpkin: preload("res://prefabs/pumpkin.tscn")
 }
 
+var Sprites = {
+	Types.Suika.Eye: preload("res://assets/sprites/eye.png"),
+	Types.Suika.Spider: preload("res://assets/sprites/spider.png"),
+	Types.Suika.Bat: preload("res://assets/sprites/bat.png"),
+	Types.Suika.Ghost: preload("res://assets/sprites/ghost.png"),
+	Types.Suika.Skull: preload("res://assets/sprites/skull.png"),
+	Types.Suika.Pumpkin: preload("res://assets/sprites/pumpkin.png")
+}
 
 var Points = {
 	Types.Suika.Eye: 1,

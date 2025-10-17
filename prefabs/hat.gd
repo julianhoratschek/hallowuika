@@ -1,8 +1,12 @@
 class_name Hat extends Node2D
 
 
+signal next_pull_available(suika_type: Types.Suika)
+signal spawn_requested(suika_type: Types.Suika, pos: Vector2)
+
 const PrefabChoices = [Types.Suika.Eye, Types.Suika.Spider]
 
+static var next_pull: Types.Suika = PrefabChoices.pick_random()
 
 var left_bound: float = 0.0
 var right_bound: float = 0.0
@@ -20,9 +24,13 @@ func _input(event: InputEvent):
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()):
 
-		var suika_type: Types.Suika = PrefabChoices.pick_random()
-		var s: SuikaObject = Globals.Prefabs[suika_type].instantiate()
+		spawn_requested.emit(next_pull, position)
 
-		s.suika_type = suika_type
-		add_sibling(s)
-		s.position = position
+		# var s: SuikaObject = Globals.Prefabs[next_pull].instantiate()
+		#
+		# s.suika_type = next_pull
+		# add_sibling(s)
+		# s.position = position
+
+		next_pull = PrefabChoices.pick_random()
+		next_pull_available.emit(next_pull)
