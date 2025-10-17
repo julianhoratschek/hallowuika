@@ -12,8 +12,6 @@ func _ready():
 
 	$Hat.left_bound = used_rect.position.x * 64 + 64
 	$Hat.right_bound = (used_rect.position.x + used_rect.size.x) * 64 - 64
-	$Hat.next_pull_available.connect(_on_next_pull_available)
-	$Hat.spawn_requested.connect(spawn_suika)
 
 
 func _physics_process(_delta: float):
@@ -25,17 +23,35 @@ func _physics_process(_delta: float):
 
 func _on_lost_area_body_entered(body: Node2D) -> void:
 	if body is SuikaObject:
-		get_tree().quit()
+		get_tree().paused = true
+		%GameOverScreen.show()
 
 
 func _on_next_pull_available(suika_type: Types.Suika):
 	%NextRect.texture = Globals.Sprites[suika_type]
 
 
+func _on_play_again_button_pressed() -> void:
+	for child in $Suikas.get_children():
+		$Suikas.remove_child(child)
+		child.queue_free()
+	
+	player_points = 0
+	$AudioStreamPlayer.stop()
+	$AudioStreamPlayer.play()
+
+	%GameOverScreen.hide()
+	get_tree().paused = false
+
+
+func _on_quit_button_pressed() -> void:
+	get_tree().quit()
+
+
 func spawn_suika(suika_type: Types.Suika, pos: Vector2) -> SuikaObject:
 	var s = Globals.Prefabs[suika_type].instantiate()
 	s.suika_type = suika_type
-	add_child(s)
+	$Suikas.add_child(s)
 	s.position = pos
 
 	return s
@@ -44,8 +60,8 @@ func spawn_suika(suika_type: Types.Suika, pos: Vector2) -> SuikaObject:
 func combine_suika(suika_a: SuikaObject, suika_b: SuikaObject):
 	player_points += 2 * suika_a.points
 
-	remove_child(suika_a)
-	remove_child(suika_b)
+	$Suikas.remove_child(suika_a)
+	$Suikas.remove_child(suika_b)
 
 	var s = spawn_suika(suika_a.suika_type + 1, suika_a.position)
 
@@ -54,3 +70,9 @@ func combine_suika(suika_a: SuikaObject, suika_b: SuikaObject):
 
 	suika_a.queue_free()
 	suika_b.queue_free()
+
+
+
+
+
+
