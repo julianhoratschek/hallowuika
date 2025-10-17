@@ -24,6 +24,8 @@ func _input(event: InputEvent):
 		and event.button_index == MOUSE_BUTTON_LEFT
 		and event.is_pressed()):
 
+		$AudioStreamPlayer2D.pitch_scale = randf_range(0.96, 1.04)
+		$AudioStreamPlayer2D.play()
 		spawn_requested.emit(next_pull, position)
 
 		next_pull = PrefabChoices.pick_random()

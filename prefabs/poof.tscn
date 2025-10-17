@@ -1,7 +1,8 @@
-[gd_scene load_steps=12 format=3 uid="uid://bspcbw651elqo"]
+[gd_scene load_steps=13 format=3 uid="uid://bspcbw651elqo"]
 
 [ext_resource type="Script" uid="uid://cmsq3ppq8gcwb" path="res://prefabs/poof.gd" id="1_3ftei"]
 [ext_resource type="Texture2D" uid="uid://g6y417li8v7i" path="res://assets/sprites/poof.png" id="1_iyidd"]
+[ext_resource type="AudioStream" uid="uid://decicxi04ild8" path="res://assets/sfx/Whoosh.wav" id="3_f4owg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pfl05"]
 atlas = ExtResource("1_iyidd")
@@ -74,5 +75,10 @@ script = ExtResource("1_3ftei")
 position = Vector2(-9, 0)
 sprite_frames = SubResource("SpriteFrames_ee0rt")
 autoplay = "default"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_f4owg")
+volume_db = 5.0
+autoplay = true
 
 [connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]

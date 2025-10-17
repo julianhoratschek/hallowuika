@@ -2,7 +2,6 @@ class_name SuikaObject extends RigidBody2D
 
 static var Colliders = []
 
-
 var suika_type := Types.Suika.Eye:
 	set(value):
 		points = Globals.Points[value]
@@ -22,3 +21,4 @@ func _on_body_entered(body: Node):
 		__collided = true
 		body.__collided = true
 		Colliders.append([self, body])
+

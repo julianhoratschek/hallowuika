@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=4 uid="uid://c1cq2bbcrbagm"]
+[gd_scene load_steps=17 format=4 uid="uid://c1cq2bbcrbagm"]
 
 [ext_resource type="Script" uid="uid://baqsv5geev42s" path="res://scenes/game_scene.gd" id="1_y3j0m"]
 [ext_resource type="Texture2D" uid="uid://bxuf23fxcu8ox" path="res://assets/sprites/straw_tileA.png" id="1_ycayy"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b8u65lmuy4fqa" path="res://assets/sprites/straw_top_edge.png" id="6_rurhu"]
 [ext_resource type="PackedScene" uid="uid://civhj1qvaisc2" path="res://prefabs/hat.tscn" id="7_kk2rg"]
 [ext_resource type="LabelSettings" uid="uid://b13devfysevv4" path="res://res/label_settings.tres" id="8_b5spy"]
+[ext_resource type="AudioStream" uid="uid://bfxg1w37362hm" path="res://assets/songs/halloween-background-music-405067.mp3" id="9_utbpp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bw6k5"]
 texture = ExtResource("1_ycayy")
@@ -24,7 +25,7 @@ texture_region_size = Vector2i(64, 64)
 texture = ExtResource("3_rurhu")
 texture_region_size = Vector2i(64, 64)
 0:0/0 = 0
-0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, 12.799999, 32, 12.799999, 32, 32, -32, 32)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y3j0m"]
 texture = ExtResource("4_bw6k5")
@@ -121,10 +122,14 @@ size_flags_horizontal = 3
 size_flags_stretch_ratio = 1.5
 
 [node name="LostArea" type="Area2D" parent="."]
-position = Vector2(529, 763)
+position = Vector2(529, 897)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LostArea"]
 position = Vector2(-2.5, 1.5)
 shape = SubResource("RectangleShape2D_b5spy")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("9_utbpp")
+autoplay = true
 
 [connection signal="body_entered" from="LostArea" to="." method="_on_lost_area_body_entered"]
